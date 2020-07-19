@@ -1,9 +1,6 @@
-# Context
+# How do they work?
 
-The context singleton is used to pass information to the behaviour tree for it to use when it behaves.
-`Context.GetInstance()` returns the context object.
-
-
+A behaviour node has an `OnBehave` function which is run in the Update loop when it the node is active. 
 # NodeTypes
 
 Nodes with base functionality that others can inherit from easily
@@ -69,3 +66,8 @@ Non-level specific actions
 | Parameter | Type          | Description        |
 |-----------|---------------|--------------------|
 | nodes      | BehaviourNode[] | List of nodes to execute |
+
+# Context
+
+The context singleton is used to pass information to the behaviour tree for it to use when it behaves.
+`Context.GetInstance()` returns the context object.
