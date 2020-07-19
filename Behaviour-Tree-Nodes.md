@@ -1,8 +1,36 @@
+# Context
+
+The context singleton is used to pass information to the behaviour tree for it to use when it behaves.
+`Context.GetInstance()` returns the context object.
+
+
+# NodeTypes
+
+Nodes with base functionality that others can inherit from easily
+
+## LeafNode
+
+**Description:** A node with no children, should be used to perform actions with the entity. 
+
+## Decorator
+
+**Description:** A node with a single child, should be used to manipulate the child's output
+
+## Composite 
+
+**Description:** A node with several children
+
+## WaitUntil
+
+**Description:** A node which runs one child until a condition is true. On the condition becoming true it will immediately run another. 
+
 # Utility Nodes
 
 Non-level specific actions
 
 ## MoveToLocation
+
+**Node Type:** Leaf
 
 **Description:** Moves an entity with a rigid body to a point using A* pathfinding to navigate. 
 
@@ -19,6 +47,7 @@ Non-level specific actions
 | speed                   | float       | How fast the entity should travel along the path                       |
 
 ## RepeaterNode
+**Node Type:** Decorator
 
 **Description:** Loops a node until it fails
 
@@ -30,6 +59,7 @@ Non-level specific actions
 | node      | BehaviourNode | The node to repeat |
 
 ## SequenceNode
+**Node Type:** Composite
 
 **Description:** Runs a list of child nodes in order
 
